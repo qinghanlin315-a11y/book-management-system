@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>开放资源检索 · 知阅图书馆</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="resources.css">
+    <script src="resources.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="portal.html#dashboard" aria-label="知阅图书馆首页">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="presentation">
+              <path d="M4 5.5c2.8-.8 5.4-.2 8 1.4v12c-2.6-1.6-5.2-2.2-8-1.4v-12Zm16 0c-2.8-.8-5.4-.2-8 1.4v12c2.6-1.6 5.2-2.2 8-1.4v-12Z"/>
+            </svg>
+          </span>
+          <span class="brand__name">知阅图书馆</span>
+          <span class="brand__caption">LIBRARY SYSTEM</span>
+        </a>
+        <div class="topbar__actions">
+          <a class="topbar-link" href="books.html">图书管理</a>
+          <div class="topbar__system-name">校园图书管理系统</div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="page-heading" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">OPEN ACCESS CATALOGS</p>
+            <h1 id="page-title">开放资源检索</h1>
+            <p class="page-heading__description">按资源类型检索开放学术图书、公版文献与特色馆藏</p>
+          </div>
+        </section>
+
+        <section class="resource-search" aria-label="搜索开放图书资源">
+          <form id="resource-search-form" class="resource-search__form">
+            <label class="resource-search__query">
+              <span>关键词</span>
+              <input id="query" name="query" type="search" placeholder="输入书名、作者或主题" autocomplete="off" required minlength="2">
+            </label>
+            <label class="resource-search__category">
+              <span>资源分类</span>
+              <select id="category" name="category">
+                <option value="academic">学术专著</option>
+                <option value="textbooks">开放教科书</option>
+                <option value="stem">科技医学图书</option>
+                <option value="humanities">人文社科图书</option>
+                <option value="public-domain">公版经典文学</option>
+                <option value="rare-books">古籍善本</option>
+                <option value="arabic">阿拉伯语图书</option>
+                <option value="reports">报告与政策文献</option>
+              </select>
+            </label>
+            <button class="button-primary resource-search__submit" type="submit">搜索资源</button>
+          </form>
+          <p class="resource-search__note" id="category-description"></p>
+          <p class="resource-search__privacy">搜索关键词会发送到对应资源库的公开目录 API；其他资源通过站外检索入口打开。</p>
+          <div class="catalog-list" id="catalog-list" aria-label="此分类的资源库"></div>
+        </section>
+
+        <section class="search-results" aria-labelledby="results-title">
+          <div class="search-results__heading">
+            <div>
+              <p class="eyebrow">CATALOG RESULTS</p>
+              <h2 id="results-title">检索结果</h2>
+            </div>
+            <p id="result-summary" aria-live="polite">选择分类并输入关键词开始搜索。</p>
+          </div>
+          <div class="result-list" id="result-list" aria-live="polite"></div>
+          <div class="search-errors" id="search-errors" role="status" hidden></div>
+        </section>
+      </main>
+      <footer class="footer">开放资源链接将跳转至对应馆藏平台，使用时请遵守各平台的访问与授权规则。</footer>
+    </div>
+  </body>
+</html>

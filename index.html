@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>登录 · 知阅图书馆</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="login-redesign.css">
+    <script src="login.js" defer></script>
+  </head>
+  <body class="login-page">
+    <main class="login-layout">
+      <section class="login-welcome" aria-label="知阅图书馆介绍">
+        <a class="login-logo" href="index.html" aria-label="知阅图书馆">
+          <span class="login-logo__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 5.5c2.8-.8 5.4-.2 8 1.4v12c-2.6-1.6-5.2-2.2-8-1.4v-12Zm16 0c-2.8-.8-5.4-.2-8 1.4v12c2.6-1.6 5.2-2.2 8-1.4v-12Z"/></svg>
+          </span>
+          <span class="login-logo__caption">KNOWLEDGE · READING · GROWTH</span>
+        </a>
+        <div class="login-welcome__copy">
+          <p class="login-welcome__eyebrow">WELCOME TO CAMPUS LIBRARY</p>
+          <h1>让阅读<br>点亮校园生活</h1>
+          <p>探索知识，享受阅读，让图书馆成为你的第二课堂。</p>
+          <div class="login-highlights">
+            <span>馆藏图书</span><span>便捷借阅</span><span>智慧管理</span>
+          </div>
+        </div>
+        <p class="login-welcome__footer">KNOWLEDGE · READING · CIRCULATION</p>
+      </section>
+
+      <section class="login-panel" aria-labelledby="login-title">
+        <form class="login-form" id="login-form">
+          <p class="eyebrow">WELCOME BACK</p>
+          <h2 id="login-title">欢迎回来</h2>
+          <p class="login-form__subtitle">登录系统，开启今天的阅读之旅</p>
+
+          <div class="role-switch" role="group" aria-label="选择登录身份">
+            <button class="role-switch__button is-active" type="button" data-role="student" aria-pressed="true">♧ 学生登录</button>
+            <button class="role-switch__button" type="button" data-role="admin" aria-pressed="false">♙ 管理员登录</button>
+          </div>
+
+          <label class="login-field">
+            <span>账号</span>
+            <input id="account" name="account" autocomplete="username" placeholder="请输入学生学号或管理员账号" required>
+          </label>
+          <label class="login-field">
+            <span>密码</span>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="请输入登录密码" required>
+          </label>
+          <label class="remember-me"><input id="remember" name="remember" type="checkbox"><span>记住我</span></label>
+          <p class="login-error" id="login-error" role="alert" hidden></p>
+          <button class="login-submit" type="submit">登录系统 <span aria-hidden="true">→</span></button>
+
+          <aside class="demo-accounts">
+            <strong>演示账号</strong>
+            <p><span>管理员：admin / 123456</span><span>学生：20230001 / 123456</span></p>
+          </aside>
+          <p class="demo-warning">演示环境仅在当前浏览器保存数据，不适用于真实账号或生产环境。</p>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

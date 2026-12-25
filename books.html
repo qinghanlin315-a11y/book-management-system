@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>图书管理 · 知阅图书馆</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="知阅图书馆首页">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="presentation">
+              <path d="M4 5.5c2.8-.8 5.4-.2 8 1.4v12c-2.6-1.6-5.2-2.2-8-1.4v-12Zm16 0c-2.8-.8-5.4-.2-8 1.4v12c2.6-1.6 5.2-2.2 8-1.4v-12Z"/>
+            </svg>
+          </span>
+          <span class="brand__name">知阅图书馆</span>
+          <span class="brand__caption">LIBRARY SYSTEM</span>
+        </a>
+        <div class="topbar__actions">
+          <div class="topbar__system-name">校园图书管理系统</div>
+          <a class="topbar-link" href="resources.html">开放资源检索</a>
+          <button class="button-primary" id="open-book-form" type="button">
+            <span aria-hidden="true">＋</span>
+            添加图书
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="page-heading" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">BOOK COLLECTION</p>
+            <h1 id="page-title">图书管理</h1>
+            <p class="page-heading__description">浏览馆藏图书，按借阅状态快速筛选</p>
+          </div>
+        </section>
+
+        <section class="collection" aria-label="图书列表">
+          <div class="collection__toolbar">
+            <div class="collection__summary">
+              <h2>馆藏图书</h2>
+              <p id="book-count" aria-live="polite"></p>
+            </div>
+            <div class="filters" role="group" aria-label="按借阅状态筛选">
+              <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+              <button class="filter-button" type="button" data-filter="available" aria-pressed="false">可借</button>
+              <button class="filter-button" type="button" data-filter="borrowed" aria-pressed="false">已借出</button>
+            </div>
+          </div>
+          <div class="book-grid" id="book-list" aria-live="polite"></div>
+          <p class="empty-state" id="empty-state" hidden>没有符合此状态的图书。</p>
+        </section>
+      </main>
+
+      <footer class="footer">图书 · 读者 · 借阅 · 预约 · 公告</footer>
+    </div>
+
+    <dialog class="book-dialog" id="book-dialog" aria-labelledby="dialog-title">
+      <form class="book-form" id="book-form">
+        <div class="book-form__heading">
+          <div>
+            <p class="eyebrow">NEW BOOK</p>
+            <h2 id="dialog-title">添加图书</h2>
+          </div>
+          <button class="icon-button" id="close-book-form" type="button" aria-label="关闭">×</button>
+        </div>
+        <label class="form-field">
+          <span>书名</span>
+          <input name="title" autocomplete="off" required maxlength="120">
+        </label>
+        <label class="form-field">
+          <span>作者</span>
+          <input name="author" autocomplete="off" required maxlength="80">
+        </label>
+        <label class="form-field">
+          <span>ISBN</span>
+          <input name="isbn" autocomplete="off" required maxlength="20" inputmode="numeric">
+        </label>
+        <div class="book-form__actions">
+          <button class="button-secondary" id="cancel-book-form" type="button">取消</button>
+          <button class="button-primary" type="submit">保存图书</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
