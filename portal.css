@@ -1,0 +1,885 @@
+/* 知阅图书馆 · 工作台基础样式
+ * 由 portal.html 在 styles.css 之后、portal-redesign.css 之前加载。
+ * 本文件提供工作台的结构骨架（grid / flex / 定位）与基础主题，
+ * 颜色一律通过 styles.css 中定义的 token 引用，不硬编码色值。
+ */
+
+.portal-page {
+  min-height: 100vh;
+  background: var(--colors-surface);
+  color: var(--colors-primary);
+  font-family: var(--typography-body-md);
+  font-size: 0.875rem;
+}
+
+/* ---------- 侧边栏与主内容骨架 ---------- */
+
+.portal-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+}
+
+.portal-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  overflow-y: auto;
+  background: var(--colors-sidebar);
+  color: var(--colors-on-dark);
+}
+
+.portal-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid color-mix(in srgb, var(--colors-on-dark) 15%, transparent);
+  color: var(--colors-on-dark);
+  text-decoration: none;
+}
+
+.portal-brand__icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: var(--rounded-md);
+  background: var(--colors-accent);
+  color: var(--colors-primary);
+  font-family: var(--typography-book-title);
+  font-size: 1.25rem;
+}
+
+.portal-brand strong {
+  display: block;
+  font-family: var(--typography-book-title);
+  font-size: 1rem;
+}
+
+.portal-brand small {
+  display: block;
+  margin-top: 2px;
+  color: color-mix(in srgb, var(--colors-on-dark) 65%, transparent);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+}
+
+.portal-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.portal-nav__section {
+  margin: var(--spacing-md) 0 var(--spacing-sm);
+  color: color-mix(in srgb, var(--colors-on-dark) 55%, transparent);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.portal-nav__section:first-child {
+  margin-top: 0;
+}
+
+.portal-nav__link {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 10px var(--spacing-sm);
+  border-radius: var(--rounded-sm);
+  color: color-mix(in srgb, var(--colors-on-dark) 82%, transparent);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.portal-nav__link:hover,
+.portal-nav__link.is-active {
+  background: color-mix(in srgb, var(--colors-accent) 16%, transparent);
+  color: var(--colors-on-dark);
+}
+
+.portal-nav__icon {
+  width: 20px;
+  flex: 0 0 auto;
+  color: var(--colors-accent);
+  text-align: center;
+}
+
+.portal-nav__link.is-active .portal-nav__icon {
+  color: var(--colors-accent);
+}
+
+.portal-hours {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+  padding: var(--spacing-sm) 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--colors-on-dark) 15%, transparent);
+  color: color-mix(in srgb, var(--colors-on-dark) 65%, transparent);
+  font-size: 0.75rem;
+}
+
+.portal-hours small {
+  color: var(--colors-on-dark);
+  font-size: 0.875rem;
+}
+
+.portal-content {
+  min-width: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 顶部栏 ---------- */
+
+.portal-topbar {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-bottom: 1px solid color-mix(in srgb, var(--colors-secondary) 24%, transparent);
+  background: var(--colors-surface);
+}
+
+.portal-topbar > div:first-child strong {
+  display: block;
+  font-family: var(--typography-book-title);
+  font-size: 1rem;
+}
+
+.portal-topbar > div:first-child small {
+  display: block;
+  margin-top: 2px;
+  color: var(--colors-secondary);
+  font-size: 0.75rem;
+}
+
+.portal-profile {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: 0.875rem;
+}
+
+.portal-profile > span:nth-child(2) strong {
+  display: block;
+}
+
+.portal-profile > span:nth-child(2) small {
+  display: block;
+  margin-top: 2px;
+  color: var(--colors-secondary);
+  font-size: 0.75rem;
+}
+
+.portal-profile__avatar {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: var(--rounded-md);
+  background: var(--colors-accent);
+  color: var(--colors-primary);
+}
+
+.portal-logout {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--rounded-sm);
+  background: transparent;
+  color: var(--colors-secondary);
+  cursor: pointer;
+  font-size: 1.25rem;
+}
+
+.portal-logout:hover {
+  color: var(--colors-primary);
+}
+
+/* ---------- 页面主体与标题 ---------- */
+
+.portal-main {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+  flex: 1;
+}
+
+.portal-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.portal-page-heading > :first-child {
+  min-width: 0;
+}
+
+.portal-page-heading > :nth-child(2) {
+  margin-left: auto;
+}
+
+.portal-page-heading .eyebrow {
+  color: var(--colors-secondary);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+}
+
+.portal-page-heading h1 {
+  margin-bottom: var(--spacing-sm);
+  font-family: var(--typography-book-title);
+  font-size: 1.5rem;
+}
+
+.portal-page-heading p:last-child {
+  margin-bottom: 0;
+  color: var(--colors-secondary);
+  font-size: 0.875rem;
+}
+
+/* ---------- 学生首页横幅 ---------- */
+
+.dashboard-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  min-height: 220px;
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-33) var(--spacing-50);
+  background: linear-gradient(135deg, var(--colors-sidebar), var(--colors-sidebar-surface));
+  color: var(--colors-on-dark);
+}
+
+.dashboard-banner > div {
+  position: relative;
+  z-index: 1;
+}
+
+.dashboard-banner__eyebrow {
+  color: var(--colors-accent);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+}
+
+.dashboard-banner h2 {
+  margin-bottom: var(--spacing-sm);
+  font-family: var(--typography-book-title);
+  font-size: 1.75rem;
+  line-height: 1.25;
+}
+
+.dashboard-banner p {
+  margin-bottom: 0;
+  color: color-mix(in srgb, var(--colors-on-dark) 80%, transparent);
+  font-size: 1rem;
+}
+
+.dashboard-banner__book {
+  position: absolute;
+  top: 50%;
+  right: var(--spacing-50);
+  width: 120px;
+  height: auto;
+  fill: var(--colors-accent);
+  opacity: 0.2;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* ---------- 指标、面板与快捷操作 ---------- */
+
+.dashboard-grid,
+.portal-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.student-dashboard-metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.student-dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: var(--spacing-md);
+}
+
+.student-dashboard-books {
+  display: grid;
+  gap: var(--spacing-md);
+}
+
+.portal-metric {
+  min-height: 140px;
+  display: grid;
+  align-content: space-between;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border: 1px solid color-mix(in srgb, var(--colors-secondary) 24%, transparent);
+  border-radius: var(--rounded-md);
+  background: var(--components-book-card-background);
+}
+
+.portal-metric span,
+.portal-metric small {
+  color: var(--colors-secondary);
+  font-size: 0.75rem;
+}
+
+.portal-metric strong {
+  font-family: var(--typography-book-title);
+  font-size: 1.5rem;
+}
+
+.portal-panel {
+  padding: var(--spacing-md);
+  border: 1px solid color-mix(in srgb, var(--colors-secondary) 24%, transparent);
+  border-radius: var(--rounded-md);
+  background: var(--components-book-card-background);
+}
+
+.portal-panel h2 {
+  margin-bottom: var(--spacing-sm);
+  font-family: var(--typography-book-title);
+  font-size: 1.125rem;
+}
+
+.portal-panel__subtitle,
+.panel-heading .portal-panel__subtitle {
+  margin-bottom: var(--spacing-md);
+  color: var(--colors-secondary);
+  font-size: 0.875rem;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+}
+
+.panel-heading > a {
+  color: var(--colors-secondary);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-sm);
+}
+
+.quick-action {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  align-items: center;
+  column-gap: var(--spacing-sm);
+  row-gap: 2px;
+  padding: var(--spacing-sm);
+  border: 1px solid color-mix(in srgb, var(--colors-secondary) 24%, transparent);
+  border-radius: var(--rounded-sm);
+  background: var(--colors-surface);
+  color: var(--colors-primary);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.quick-action > span {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--rounded-sm);
+  background: color-mix(in srgb, var(--colors-accent) 22%, var(--colors-surface));
+  color: var(--colors-primary);
+}
+
+.quick-action strong {
+  font-size: 0.875rem;
+}
+
+.quick-action small {
+  grid-column: 2;
+  color: var(--colors-secondary);
+  font-size: 0.75rem;
+}
+
+.operations-list p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  margin: 0;
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--colors-secondary) 24%, transparent);
+  font-size: 0.875rem;
+}
+
+/* ---------- 图书卡片 ---------- */
+
+.portal-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--spacing-md);
+}
+
+.portal-book-card {
+  display: flex;
+  min-width: 0;
+  min-height: 140px;
+  gap: var(--spacing-md);
+  padding: var(--components-book-card-padding);
+  border: 1px solid color-mix(in srgb, var(--colors-secondary) 24%, transparent);
+  border-radius: var(--components-book-card-rounded);
+  background: var(--components-book-card-background);
+}
+
+.portal-book-card .book-card__cover {
+  width: 56px;
+  min-width: 56px;
+  height: 76px;
+  border-radius: var(--rounded-sm);
+  background: color-mix(in srgb, var(--colors-accent) 14%, var(--colors-surface));
+}
+
+/* ---------- 工具栏、搜索与表格 ---------- */
+
+.portal-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.portal-search,
+.portal-select {
+  min-height: 44px;
+  padding: var(--spacing-sm);
+  border: 1px solid color-mix(in srgb, var(--colors-secondary) 40%, transparent);
+  border-radius: var(--rounded-sm);
+  background: var(--colors-surface);
+  color: var(--colors-primary);
+  font-family: var(--typography-body-md);
+  font-size: 0.875rem;
+}
+
+.portal-search {
+  width: min(100%, 260px);
+}
+
+.portal-search::placeholder {
+  color: var(--colors-secondary);
+  opacity: 1;
+}
+
+.portal-select {
+  min-width: 160px;
+}
+
+.portal-table-wrap {
+  overflow-x: auto;
+  border: 1px solid color-mix(in srgb, var(--colors-secondary) 24%, transparent);
+  border-radius: var(--rounded-md);
+  background: var(--components-book-card-background);
+}
+
+.portal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.portal-table th,
+.portal-table td {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-bottom: 1px solid color-mix(in srgb, var(--colors-secondary) 24%, transparent);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.portal-table th {
+  color: var(--colors-secondary);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.portal-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table-subtext {
+  display: block;
+  margin-top: 2px;
+  color: var(--colors-secondary);
+  font-size: 0.75rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--rounded-sm);
+  background: color-mix(in srgb, var(--colors-accent) 16%, var(--colors-surface));
+  color: var(--colors-primary);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.status-pill--error {
+  background: color-mix(in srgb, var(--colors-error) 14%, var(--colors-surface));
+  color: var(--colors-error);
+}
+
+.status-pill--muted {
+  background: color-mix(in srgb, var(--colors-secondary) 12%, var(--colors-surface));
+  color: var(--colors-secondary);
+}
+
+.table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.text-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--colors-primary);
+  cursor: pointer;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.text-button:hover {
+  color: var(--colors-secondary);
+}
+
+.text-button--danger {
+  color: var(--colors-error);
+}
+
+.portal-empty {
+  padding: var(--spacing-md);
+  color: var(--colors-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* ---------- 通知公告 ---------- */
+
+.portal-announcements {
+  display: grid;
+  gap: var(--spacing-sm);
+}
+
+.portal-announcement {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.2fr) 1fr;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  border: 1px solid color-mix(in srgb, var(--colors-secondary) 24%, transparent);
+  border-radius: var(--rounded-md);
+  background: var(--components-book-card-background);
+}
+
+.portal-announcement__date {
+  display: inline-block;
+  align-self: start;
+  padding: 4px 8px;
+  border-radius: var(--rounded-sm);
+  background: color-mix(in srgb, var(--colors-secondary) 12%, var(--colors-surface));
+  color: var(--colors-secondary);
+  font-size: 0.75rem;
+}
+
+.portal-announcement h3 {
+  margin-bottom: var(--spacing-sm);
+  font-family: var(--typography-book-title);
+  font-size: 1rem;
+}
+
+.portal-announcement p {
+  margin-bottom: 0;
+  color: var(--colors-secondary);
+  font-size: 0.875rem;
+}
+
+/* ---------- 提示条与页脚 ---------- */
+
+.portal-toast {
+  position: fixed;
+  z-index: 20;
+  right: var(--spacing-md);
+  bottom: var(--spacing-md);
+  max-width: min(420px, calc(100vw - var(--spacing-md) * 2));
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid color-mix(in srgb, var(--colors-on-dark) 24%, transparent);
+  border-radius: var(--rounded-md);
+  background: var(--colors-primary);
+  color: var(--colors-on-primary);
+  font-size: 0.875rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.portal-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.portal-footer {
+  margin-top: auto;
+  padding: var(--spacing-md);
+  border-top: 1px solid color-mix(in srgb, var(--colors-secondary) 24%, transparent);
+  background: var(--colors-surface);
+  color: var(--colors-secondary);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* ---------- 实体编辑弹窗 ---------- */
+
+.entity-dialog {
+  width: min(100% - var(--spacing-md) * 2, 520px);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--colors-secondary) 32%, transparent);
+  border-radius: var(--rounded-md);
+  background: var(--colors-surface);
+  color: var(--colors-primary);
+}
+
+.entity-dialog::backdrop {
+  background: color-mix(in srgb, var(--colors-primary) 60%, transparent);
+}
+
+.entity-form {
+  display: grid;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+}
+
+.entity-form__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+}
+
+.entity-form__heading h2 {
+  font-family: var(--typography-book-title);
+  font-size: 1.25rem;
+}
+
+.entity-form__fields {
+  display: grid;
+  gap: var(--spacing-md);
+}
+
+.entity-field {
+  display: grid;
+  gap: var(--spacing-sm);
+  font-size: 0.875rem;
+}
+
+.entity-field input,
+.entity-field select,
+.entity-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--spacing-sm);
+  border: 1px solid color-mix(in srgb, var(--colors-secondary) 40%, transparent);
+  border-radius: var(--rounded-sm);
+  background: var(--colors-surface);
+  color: var(--colors-primary);
+  font-family: var(--typography-body-md);
+  font-size: 0.875rem;
+}
+
+.entity-field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.entity-form .book-form__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+}
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 1000px) {
+  .portal-shell {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+
+  .portal-topbar,
+  .portal-main {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .student-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-banner {
+    padding: var(--spacing-33);
+  }
+}
+
+@media (max-width: 800px) {
+  .portal-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portal-sidebar {
+    position: static;
+    height: auto;
+    overflow: visible;
+    padding: var(--spacing-md);
+  }
+
+  .portal-brand {
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 0;
+  }
+
+  .portal-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: var(--spacing-sm);
+    padding-bottom: 4px;
+  }
+
+  .portal-nav__section,
+  .portal-hours {
+    display: none;
+  }
+
+  .portal-nav__link {
+    flex: 0 0 auto;
+    padding: 8px var(--spacing-sm);
+  }
+
+  .portal-topbar {
+    min-height: 64px;
+  }
+}
+
+@media (max-width: 560px) {
+  .portal-sidebar,
+  .portal-topbar,
+  .portal-main {
+    padding: var(--spacing-sm);
+  }
+
+  .portal-profile > span:nth-child(2) {
+    display: none;
+  }
+
+  .portal-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .portal-page-heading > :nth-child(2) {
+    margin-left: 0;
+  }
+
+  .dashboard-banner {
+    min-height: 200px;
+    padding: var(--spacing-md);
+  }
+
+  .dashboard-banner h2 {
+    max-width: 85%;
+    font-size: 1.25rem;
+  }
+
+  .dashboard-banner__book {
+    right: var(--spacing-sm);
+    width: 72px;
+  }
+
+  .dashboard-grid,
+  .portal-metrics,
+  .student-dashboard-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-actions,
+  .portal-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portal-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .portal-search,
+  .portal-select {
+    width: 100%;
+  }
+
+  .portal-table th,
+  .portal-table td {
+    padding: 10px;
+  }
+
+  .portal-announcement {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .portal-footer {
+    text-align: center;
+  }
+
+  .entity-form {
+    padding: var(--spacing-md);
+  }
+}
+
+@media (max-width: 380px) {
+  .portal-metrics,
+  .student-dashboard-metrics {
+    grid-template-columns: 1fr;
+  }
+}
